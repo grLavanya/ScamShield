@@ -73,7 +73,7 @@ docker run --rm -p 8000:8000 scamshield:latest
 
 ## Project Links
 
-- **Demo Video:** [Watch Demo Video](https://youtu.be/PLACEHOLDER_VIDEO_LINK)
-- **Live Deployed App:** [Live ScamShield Prototype](https://scamshield-PLACEHOLDER.onrender.com)
+- **Demo Video:** [Watch Demo Video](https://drive.google.com/file/d/1ZJK9HCCCBlf_EpuLqUuSErW4M5R809GB/view?usp=sharing)
+- **Live Deployed App:** [Live ScamShield Prototype](https://scamshield-ez2e.onrender.com/)
 - **LinkedIn Post (tagging COPG Global and Zero Day Arena):**
-  [LinkedIn Showcase Post](https://www.linkedin.com/posts/PLACEHOLDER_POST_LINK)
+  [LinkedIn Showcase Post](https://lnkd.in/p/d7Xh3ZNy)
