@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield | Explainable Indian Scam Message Analyzer</title>
+  <!-- Load local stylesheet served by FastAPI -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Top navigation and product identity banner -->
+  <header class="hero-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">India Cyber-Safety Companion</p>
+        <h1>ScamShield</h1>
+        <p class="subtitle">
+          Explainable risk analysis for SMS, WhatsApp, and email fraud.
+        </p>
+      </div>
+      <div class="helpline-badge" aria-label="Cyber Crime Helpline">
+        <span class="badge-label">National Helpline</span>
+        <strong class="badge-value">Dial 1930</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main interactive workspace -->
+  <main class="container main-grid">
+    <!-- Left column: preset loader and message submission form -->
+    <section class="card input-card" aria-labelledby="analyzer-heading">
+      <h2 id="analyzer-heading">Inspect a Suspicious Message</h2>
+
+      <!-- Preset sample buttons populated dynamically via /api/samples -->
+      <div class="preset-section">
+        <p class="field-label">Quick Demo Presets</p>
+        <div id="preset-buttons" class="preset-grid"></div>
+      </div>
+
+      <!-- Message channel and optional sender header row -->
+      <form id="analyze-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="channel-select" class="field-label">Channel</label>
+            <select id="channel-select" name="channel">
+              <option value="sms">SMS</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Email</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sender-input" class="field-label">
+              Sender ID / Phone (Optional)
+            </label>
+            <input
+              id="sender-input"
+              name="sender_hint"
+              type="text"
+              maxlength="120"
+              placeholder="e.g. AD-SBIALR or support@gmail.com"
+            >
+          </div>
+        </div>
+
+        <!-- Main message text input area -->
+        <div class="form-group">
+          <label for="message-input" class="field-label">
+            Message Text (5 to 5,000 characters)
+          </label>
+          <textarea
+            id="message-input"
+            name="message"
+            rows="6"
+            minlength="5"
+            maxlength="5000"
+            placeholder="Paste suspicious SMS, WhatsApp forward, or email..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- Inline validation and API error banner -->
+        <p id="error-banner" class="error-banner hidden" role="alert"></p>
+
+        <!-- Form submit and reset action buttons -->
+        <div class="action-row">
+          <button id="analyze-btn" type="submit" class="btn-primary">
+            Analyze Message
+          </button>
+          <button id="clear-btn" type="button" class="btn-secondary">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right column: risk gauge, reasons breakdown, links, and advice -->
+    <section class="card result-card" aria-labelledby="results-heading">
+      <h2 id="results-heading">Risk Assessment</h2>
+
+      <!-- Empty state shown before first analysis -->
+      <div id="empty-state" class="empty-state">
+        <p>
+          Paste a message or pick a preset to inspect fraud signals,
+          lookalike links, and actionable safety steps.
+        </p>
+      </div>
+
+      <!-- Structured results container populated after /api/analyze -->
+      <div id="results-panel" class="hidden">
+        <div class="gauge-box">
+          <div class="gauge-header">
+            <span id="verdict-pill" class="verdict-pill">Safe</span>
+            <span id="score-readout" class="score-readout">0 / 100</span>
+          </div>
+          <div class="gauge-track" aria-hidden="true">
+            <div id="gauge-fill" class="gauge-fill"></div>
+          </div>
+          <p id="summary-text" class="summary-text"></p>
+          <p id="confidence-note" class="confidence-note"></p>
+        </div>
+
+        <!-- Detected scam signals -->
+        <div class="detail-block">
+          <h3>Detected Signals</h3>
+          <ul id="signals-list" class="detail-list"></ul>
+        </div>
+
+        <!-- Extracted URLs and lookalike flags -->
+        <div class="detail-block">
+          <h3>Link &amp; Domain Inspection</h3>
+          <ul id="urls-list" class="detail-list"></ul>
+        </div>
+
+        <!-- Extracted phone numbers and emails -->
+        <div class="detail-block">
+          <h3>Extracted Contacts</h3>
+          <p id="contacts-summary" class="muted-text"></p>
+        </div>
+
+        <!-- Actionable safety advice -->
+        <div class="detail-block advice-block">
+          <h3>Recommended Safety Actions</h3>
+          <ul id="advice-list" class="advice-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Privacy-safe aggregate stats and recent redacted history -->
+  <section class="container history-section">
+    <div class="card">
+      <div class="history-header">
+        <h2>Recent Privacy-Safe Checks</h2>
+        <div id="stats-bar" class="stats-bar"></div>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </div>
+  </section>
+
+  <!-- Load vanilla JS controller using safe DOM APIs only -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

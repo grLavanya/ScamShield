@@ -1,0 +1,8 @@
+# Render web service deployment blueprint using Docker
+services:
+  - type: web
+    name: scamshield
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true

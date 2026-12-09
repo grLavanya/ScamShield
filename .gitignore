@@ -1,0 +1,15 @@
+# Bytecode and cache directories
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment and local artifacts
+.env
+*.log
+scamshield_submission.zip

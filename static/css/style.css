@@ -1,0 +1,229 @@
+/* Base design variables for ScamShield light theme */
+:root {
+  --bg-page: #f3f6fb;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #dbe3ef;
+  --accent-primary: #1d4ed8;
+  --accent-hover: #1e40af;
+  --safe-color: #15803d;
+  --safe-bg: #dcfce7;
+  --caution-color: #b45309;
+  --caution-bg: #fef3c7;
+  --danger-color: #b91c1c;
+  --danger-bg: #fee2e2;
+  --radius-md: 12px;
+}
+
+/* Reset box sizing and set clean system typography */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* Centered page container */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* Top header banner with dark gradient */
+.hero-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 24px 0;
+  margin-bottom: 24px;
+}
+/* Align header title block and helpline badge */
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+/* Brand eyebrow and title typography */
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+.hero-header h1 { margin: 0; font-size: 1.9rem; }
+.subtitle { margin: 4px 0 0; color: #dbeafe; font-size: 0.95rem; }
+
+/* Helpline badge in top-right header */
+.helpline-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  text-align: right;
+}
+.badge-label { display: block; font-size: 0.75rem; color: #bfdbfe; }
+.badge-value { font-size: 1.1rem; }
+
+/* Responsive two-column workspace grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Shared card container styling */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.card h2 { margin: 0 0 14px; font-size: 1.2rem; }
+
+/* Preset buttons container and pill styling */
+.preset-section { margin-bottom: 16px; }
+.preset-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-btn {
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.preset-btn:hover { background: #eff6ff; border-color: var(--accent-primary); }
+
+/* Form layout, labels, and input controls */
+.form-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
+.form-group { margin-bottom: 14px; }
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+/* Input elements and textarea resize behavior */
+input[type="text"], select, textarea {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #ffffff;
+}
+/* Ensure textarea only resizes vertically */
+textarea { resize: vertical; }
+
+/* Primary and secondary action buttons */
+.action-row { display: flex; gap: 10px; }
+.btn-primary, .btn-secondary {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent-primary); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: #e2e8f0; color: var(--text-main); }
+
+/* Validation banner and utility visibility class */
+.error-banner {
+  background: var(--danger-bg);
+  color: var(--danger-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+/* Keep hidden panels completely collapsed from layout */
+.hidden { display: none; }
+
+/* Risk gauge box and verdict pill variants */
+.gauge-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+/* Verdict status pills */
+.verdict-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.verdict-safe { background: var(--safe-bg); color: var(--safe-color); }
+.verdict-caution { background: var(--caution-bg); color: var(--caution-color); }
+.verdict-danger { background: var(--danger-bg); color: var(--danger-color); }
+.score-readout { font-weight: 700; font-size: 1.05rem; }
+
+/* Animated score progress track */
+.gauge-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.gauge-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+
+/* Result summary and muted helper text */
+/* Score readout and confidence note spacing */
+.summary-text { margin: 0 0 4px; font-weight: 600; }
+.confidence-note, .muted-text, .empty-state {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* Detail breakdown lists and advice highlight box */
+.detail-block { margin-bottom: 14px; }
+.detail-block h3 { margin: 0 0 8px; font-size: 0.98rem; }
+.detail-list, .advice-list, .history-list { margin: 0; padding-left: 18px; }
+.detail-list li, .advice-list li, .history-list li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.advice-block { background: #eff6ff; border-radius: 10px; padding: 12px 14px; }
+
+/* History section and aggregate stat chips */
+.history-section { margin-bottom: 32px; }
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.stats-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat-chip {
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Mobile breakpoint adjustments */
+@media (max-width: 860px) {
+  .main-grid, .form-row { grid-template-columns: 1fr; }
+}
